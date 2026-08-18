@@ -26,6 +26,26 @@
 
 ---
 
+## 🖥️ Open the browse site
+
+The repo is a **static exercise browser**. Do not double-click `index.html` (the page `fetch`es `data/exercises.json`, which browsers block on `file://`).
+
+```bash
+cd exercises-dataset
+python3 -m http.server 8080
+```
+
+Then open **http://localhost:8080/**.
+
+- Search by English name, Chinese instructions, body part, or equipment (e.g. `哑铃`, `胸部`, `bench`)
+- Filter by 部位 / 器械 / 目标肌群
+- Hover a card to play the GIF; click for steps (defaults to 简体中文)
+- Share a deep link: `http://localhost:8080/#0001`
+
+`setup.html` is still in the repo if you later want a database/API wizard. The browse page no longer links to it.
+
+---
+
 ## 📦 Data Source
 
 **This repository provides:**
@@ -41,6 +61,7 @@
 
 - [Data Source](#-data-source)
 - [Overview](#-overview)
+- [Open the browse site](#-open-the-browse-site)
 - [Interactive Browser & Developer Setup](#-interactive-browser--developer-setup)
 - [File Structure](#-file-structure)
 - [Statistics](#-statistics)
@@ -84,11 +105,12 @@ This repository includes two ready-to-use HTML tools — no server required, jus
 
 ### `index.html` — Exercise Browser
 
-A fully client-side exercise explorer with:
-- Live search across all 1,324 exercises
-- Filter by category, equipment, and target muscle
-- Infinite scroll grid
-- Click any card to see full details and instructions in English, Spanish, Italian, Turkish, Russian, Chinese, Hindi, Polish, Korean, or French
+A fully client-side exercise explorer. It loads `data/exercises.json` at runtime (the JSON is no longer inlined, so the HTML stays small). Features:
+- Chinese UI; live search across names, Chinese instructions, body parts, and equipment
+- Filter by category, equipment, and target muscle (labels shown in Chinese)
+- Infinite scroll grid; hover to play the GIF
+- Click any card for details and step-by-step instructions (defaults to 简体中文; last language is remembered)
+- Deep links via `#id` (e.g. `/#0001`)
 
 ### `setup.html` — Developer Setup Guide
 
@@ -120,7 +142,7 @@ exercises-dataset/
 - **`data/exercises.json`** — The primary data file. A JSON array of 1,324 exercise objects with all metadata. `image` / `gif_url` point to the local 180×180 assets, and each record carries an `attribution` field; `media_id` holds the original media reference id.
 - **`data/exercises.schema.json`** — A [JSON Schema](https://json-schema.org/) (Draft 2020-12) that formally describes every field, its type and constraints. Use it to validate the dataset or your own additions with any standard JSON Schema validator.
 - **`images/`, `videos/`** — 180×180 thumbnails and animation GIFs (© [Gym visual](https://gymvisual.com/), used with permission).
-- **`index.html`** — Standalone exercise browser. Open directly in any modern browser.
+- **`index.html`** — Exercise browser. Serve the repo root over HTTP, then open `/`.
 - **`setup.html`** — Developer guide for DB setup, API integration, and LLM-assisted backend generation.
 - **`LICENSE`, `NOTICE.md`** — MIT (code/data) + the Gym visual media terms.
 
